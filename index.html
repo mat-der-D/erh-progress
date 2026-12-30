@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="教科書シリーズ『拡張 Riemann 予想への道』の執筆状況。部・巻・章ごとの進捗率。">
+<title>拡張 Riemann 予想への道 執筆状況</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f7f4,#1c1e21);--card:light-dark(#ffffff,#24272b);--ink:light-dark(#3a3f45,#d6d8db);--mute:light-dark(#7c838b,#9097a0);--line:light-dark(#e3e4e0,#33373c);--track:light-dark(#ecedea,#2e3237);
+--s1:light-dark(#c48bb0,#a8739a);--s2:light-dark(#5b8fc7,#4f7fb3);--s3:light-dark(#5fae94,#4f9880);--s4:light-dark(#e0a548,#c58f3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:700;font-size:clamp(28px,4.4vw,40px);line-height:1.2;margin:0 0 6px}
+h2{font-weight:700;font-size:21px;margin:0 0 16px}
+.lead{color:var(--mute);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,44px);align-items:center;margin-top:24px}
+.big{font-weight:500;font-size:clamp(64px,11vw,112px);line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:.38em;margin-left:4px;color:var(--mute)}
+.biglab{color:var(--mute);font-size:14px;margin-top:8px}
+.vols{display:grid;gap:12px}
+.vol{display:grid;grid-template-columns:8em minmax(0,1fr) 3.4em;gap:12px;align-items:center}
+.vol b{font-weight:500}
+.vol span{color:var(--mute);font-size:13px;display:block}
+.pct{font-weight:500;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--track);gap:2px}
+.seg{position:relative;background:var(--track);height:100%}
+.seg i{position:absolute;inset:0 auto 0 0}
+.seg.d i{background:var(--s1)}.seg.w i{background:var(--s2)}.seg.l i{background:var(--s3)}.seg.r i{background:var(--s4)}
+.thin .bar{height:10px;border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend b{color:var(--ink);font-weight:500}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;font-size:13px;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:500;white-space:nowrap}
+td.p{text-align:right;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.b{width:30%}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:999px;background:var(--track);white-space:nowrap}
+.tag.now{background:color-mix(in srgb,var(--s4) 35%,transparent)}
+.tag.done{background:color-mix(in srgb,var(--s3) 35%,transparent)}
+.later{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.later .panel{padding:16px 18px}
+.later .pct{text-align:left;font-size:30px;margin:4px 0 8px}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+footer{color:var(--mute);font-size:13px}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut svg{width:clamp(150px,22vw,210px);height:auto;flex:none}
+.donut .big{font-size:clamp(48px,7vw,72px)}
+details.part{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.part>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1.2em 6em 3.4em minmax(0,1fr);gap:14px;align-items:center;padding:14px clamp(14px,3vw,24px);min-height:44px}
+details.part>summary::-webkit-details-marker{display:none}
+details.part>summary::before{content:"▸";color:var(--mute);transition:transform .15s}
+details.part[open]>summary::before{transform:rotate(90deg)}
+details.part>summary:focus-visible{outline:2px solid var(--s2);outline-offset:-2px;border-radius:14px}
+details.part>summary b{font-weight:700;font-size:18px}
+.inner{padding:0 clamp(14px,3vw,24px) 18px}
+.vlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.vlist li{display:grid;grid-template-columns:8em minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:14px}
+@media(prefers-reduced-motion:reduce){details.part>summary::before{transition:none}}
+@media(max-width:720px){details.part>summary{grid-template-columns:1.2em 4.5em 3em minmax(0,1fr)}.vlist li{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+.now{margin:10px 0 0;font-size:15px}.now b{font-weight:500}
+.upd{color:var(--mute);font-size:13px;margin-left:14px;white-space:nowrap}
+.method p{margin:0 0 12px;max-width:70ch}
+.method dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 14px;max-width:80ch}
+.method dt{font-weight:500;display:flex;align-items:center;gap:8px}
+.method dd{margin:0;color:var(--mute)}
+@media(max-width:600px){.method dl{grid-template-columns:1fr}.method dd{margin-bottom:8px}}
+@media(max-width:720px){.top{grid-template-columns:1fr}.vol{grid-template-columns:6.5em minmax(0,1fr) 3em}.t{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>『拡張 Riemann 予想への道』の執筆状況</h1>
+<p class="lead">拡張 Riemann 予想の証明を、学部の数学から読み通すための教科書シリーズ（全5部・7巻の予定）。</p>
+<p class="now"><b>いまの作業</b>　<span id="nowtext"></span><span class="upd" id="upd"></span></p>
+<ul class="legend" id="legend" style="margin:20px 0 10px"></ul>
+<div class="panel top" style="margin-top:0">
+<div><div class="donut"><svg id="pie" viewBox="0 0 120 120" role="img"></svg></div><div class="biglab">シリーズ全体</div></div>
+<div class="vols" id="vols"></div>
+</div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div id="parts"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="panel method">
+<h2>進捗率の求め方</h2>
+<p>進捗率は目安で、厳密な量ではない。各章の執筆を4つの工程に分けて重みを割り振り、終わった工程の重みを足したものを、その章の進捗率とする。棒の4つの区画はこの工程で、色の付いた部分が終わった分である。</p>
+<dl id="stages"></dl>
+<p>部・巻・シリーズ全体の進捗率は、章の進捗率をページ数で重み付けして平均したものである。第I部のページ数は現在の原稿のもの、第II〜V部は見積もりの範囲の中央の値である。巻の分け方は暫定で、二巻に分ける部は当面半分ずつに数える。</p>
+<h2 style="margin-top:22px">状態の表示</h2>
+<dl id="labels"></dl>
+</div>
+</div></section>
+
+<script src="data.js"></script>
+<script>
+{
+const S=[['d','設計',5,'--s1'],['w','執筆',35,'--s2'],['l','Lean',20,'--s3'],['r','著者の通読',40,'--s4']];
+const L={reread:'再読待ち',reading:'通読中',ready:'通読待ち',concept:'構想済み'};
+const D=window.PROGRESS;
+const updated=D.updated;
+const nowText=D.now;
+const SD=['章の構成を決める。','原稿を書き、数学の誤りがないかの確認を通す。','本文の定理と証明を、証明支援系 Lean で、本文と同じ道筋で形式的に検証する。','著者が想定読者の立場で読み、分からない箇所がなくなるまで直す。途中のときは、読んだ割合で按分する。'];
+const LD=[['構想済み','部の構想と仕様はあるが、本文はまだ書いていない。'],['通読待ち','原稿と Lean の検証は済み、著者の通読を待っている。'],['通読中','著者が通読している。'],['再読待ち','通読は済んだ。そのあと変わった箇所だけを、著者が読み直す。進捗率では通読済みに数える。']];
+const part1=D.part1.map(([n,t,pg,s,done])=>({n,t,pg,s,done}));
+const titles=D.titles;
+const later=D.later.map(([p,pg,v,done])=>({p,pg,v,done}));
+const pct=d=>S.reduce((a,s,i)=>a+s[2]*d[i],0);
+const mix=a=>{const t=a.reduce((x,y)=>x+y.pg,0);return S.map((_,i)=>a.reduce((x,y)=>x+y.done[i]*y.pg,0)/t)};
+const vols=[{name:'第I部',sub:`${part1.reduce((x,y)=>x+y.pg,0)} ページ`,pg:part1.reduce((x,y)=>x+y.pg,0),done:mix(part1)}];
+later.forEach(x=>{for(let i=1;i<=x.v;i++)vols.push({name:x.v>1?`${x.p} 第${i}巻`:x.p,sub:`約 ${Math.round(x.pg/x.v)} ページ`,pg:x.pg/x.v,done:x.done})});
+const all=mix(vols);
+const f=x=>Math.round(x);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bar=d=>`<div class="bar" role="img" aria-label="${S.map((s,i)=>`${s[1]} ${f(s[2]*d[i])}/${s[2]}`).join('、')}">${S.map((s,i)=>`<div class="seg ${s[0]}" style="flex:${s[2]}" title="${s[1]} ${f(s[2]*d[i])} / ${s[2]}%"><i style="width:${d[i]*100}%"></i></div>`).join('')}</div>`;
+document.getElementById('upd').textContent=`最終更新 ${updated}`;
+document.getElementById('nowtext').textContent=nowText;
+document.getElementById('stages').innerHTML=S.map((x,i)=>`<dt><span class="sw" style="background:var(${x[3]})"></span>${x[1]}　${x[2]}%</dt><dd>${SD[i]}</dd>`).join('');
+document.getElementById('labels').innerHTML=LD.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+document.getElementById('legend').innerHTML=S.map(s=>`<li><span class="sw" style="background:var(${s[3]})"></span><b>${s[1]}</b> ${s[2]}%</li>`).join('');
+document.getElementById('vols').innerHTML=vols.map(v=>`<div class="vol"><b>${esc(v.name)}<span>${esc(v.sub)}</span></b>${bar(v.done)}<div class="pct">${f(pct(v.done))}%</div></div>`).join('');
+const cls={reread:'done',reading:'now',ready:''};
+const table=`<table><thead><tr><th>章</th><th class="t">題名</th><th>状態</th><th class="b">内訳</th><th style="text-align:right">進捗</th></tr></thead><tbody>${part1.map(c=>`<tr><td class="n">${esc(c.n)}</td><td class="t">${esc(c.t)}</td><td><span class="tag ${cls[c.s]}">${L[c.s]}</span></td><td class="b thin">${bar(c.done)}</td><td class="p">${f(pct(c.done))}%</td></tr>`).join('')}</tbody></table>`;
+const p1d=mix(part1);
+const sum=(name,d)=>`<summary><b>${esc(name)}${titles[name]?`<span style="display:block;font-size:13px;font-weight:400;color:var(--mute)">${esc(titles[name])}</span>`:''}</b><div class="pct">${f(pct(d))}%</div>${bar(d)}</summary>`;
+let html=`<details class="part" id="part-1" open>${sum('第I部',p1d)}<div class="inner"><p class="note" style="margin:0 0 8px">全1巻・${vols[0].pg} ページ</p>${table}</div></details>`;
+html+=later.map((x,k)=>{const vs=vols.filter(v=>v.name.startsWith(x.p+' ')||v.name===x.p);return `<details class="part" id="part-${k+2}">${sum(x.p,x.done)}<div class="inner"><p class="note" style="margin:0 0 10px"><span class="tag">${L.concept}</span>　約 ${x.pg} ページ（見積もり）・${x.v} 巻</p><ul class="vlist">${vs.map(v=>`<li><span>${esc(v.name)}<br><span style="color:var(--mute)">${esc(v.sub)}</span></span><div class="thin">${bar(v.done)}</div><div class="pct">${f(pct(v.done))}%</div></li>`).join('')}</ul></div></details>`}).join('');
+document.getElementById('parts').innerHTML=html;
+// donut
+{const r=48,c=2*Math.PI*r;let off=0;const segs=S.map((s,i)=>{const len=c*s[2]*all[i]/100;const e=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(${s[3]})" stroke-width="18" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${s[1]} ${f(s[2]*all[i])}%</title></circle>`;off+=len;return e}).join('');
+const pie=document.getElementById('pie');pie.setAttribute('aria-label',`全体 ${f(pct(all))}%：`+S.map((s,i)=>`${s[1]} ${f(s[2]*all[i])}%`).join('、'));
+pie.innerHTML=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--track)" stroke-width="18"/>`+segs+`<text x="60" y="60" text-anchor="middle" dominant-baseline="central" fill="var(--ink)" style="font-weight:500;font-variant-numeric:tabular-nums"><tspan font-size="30">${f(pct(all))}</tspan><tspan font-size="13" fill="var(--mute)" dx="2">%</tspan></text>`;}
+}
+</script>
+</body>
+</html>
