@@ -109,12 +109,12 @@ details.part>summary b{font-weight:700;font-size:18px}
 <script>
 {
 const S=[['d','設計',5,'--s1'],['w','執筆',35,'--s2'],['l','Lean',20,'--s3'],['r','著者の通読',40,'--s4']];
-const L={reread:'再読待ち',reading:'通読中',ready:'通読待ち',concept:'構想済み'};
+const L={pass:'通過',reread:'再読待ち',reading:'通読中',ready:'通読待ち',concept:'構想済み'};
 const D=window.PROGRESS;
 const updated=D.updated;
 const nowText=D.now;
 const SD=['章の構成を決める。','原稿を書き、数学の誤りがないかの確認を通す。','本文の定理と証明を、証明支援系 Lean で、本文と同じ道筋で形式的に検証する。','著者が想定読者の立場で読み、分からない箇所がなくなるまで直す。途中のときは、読んだ割合で按分する。'];
-const LD=[['構想済み','部の構想と仕様はあるが、本文はまだ書いていない。'],['通読待ち','原稿と Lean の検証は済み、著者の通読を待っている。'],['通読中','著者が通読している。'],['再読待ち','通読は済んだ。そのあと変わった箇所だけを、著者が読み直す。進捗率では通読済みに数える。']];
+const LD=[['構想済み','部の構想と仕様はあるが、本文はまだ書いていない。'],['通読待ち','原稿と Lean の検証は済み、著者の通読を待っている。'],['通読中','著者が通読している。'],['通過','著者の通読が済み、直した箇所の読み直しも済んだ。'],['再読待ち','通読は済んだ。そのあと変わった箇所だけを、著者が読み直す。進捗率では通読済みに数える。']];
 const part1=D.part1.map(([n,t,pg,s,done])=>({n,t,pg,s,done}));
 const titles=D.titles;
 const later=D.later.map(([p,pg,v,done])=>({p,pg,v,done}));
@@ -132,7 +132,7 @@ document.getElementById('stages').innerHTML=S.map((x,i)=>`<dt><span class="sw" s
 document.getElementById('labels').innerHTML=LD.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
 document.getElementById('legend').innerHTML=S.map(s=>`<li><span class="sw" style="background:var(${s[3]})"></span><b>${s[1]}</b> ${s[2]}%</li>`).join('');
 document.getElementById('vols').innerHTML=vols.map(v=>`<div class="vol"><b>${esc(v.name)}<span>${esc(v.sub)}</span></b>${bar(v.done)}<div class="pct">${f(pct(v.done))}%</div></div>`).join('');
-const cls={reread:'done',reading:'now',ready:''};
+const cls={pass:'done',reread:'done',reading:'now',ready:''};
 const table=`<table><thead><tr><th>章</th><th class="t">題名</th><th>状態</th><th class="b">内訳</th><th style="text-align:right">進捗</th></tr></thead><tbody>${part1.map(c=>`<tr><td class="n">${esc(c.n)}</td><td class="t">${esc(c.t)}</td><td><span class="tag ${cls[c.s]}">${L[c.s]}</span></td><td class="b thin">${bar(c.done)}</td><td class="p">${f(pct(c.done))}%</td></tr>`).join('')}</tbody></table>`;
 const p1d=mix(part1);
 const sum=(name,d)=>`<summary><b>${esc(name)}${titles[name]?`<span style="display:block;font-size:13px;font-weight:400;color:var(--mute)">${esc(titles[name])}</span>`:''}</b><div class="pct">${f(pct(d))}%</div>${bar(d)}</summary>`;
